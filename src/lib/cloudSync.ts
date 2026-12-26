@@ -50,18 +50,30 @@ export async function signOutAccount(): Promise<void> {
   await signOut(auth);
 }
 
+function truncateUtf8(str: string, maxBytes: number): string {
+  const enc = new TextEncoder();
+  if (enc.encode(str).length <= maxBytes) return str;
+  let out = '';
+  for (const ch of str) {
+    if (enc.encode(out + ch).length > maxBytes) break;
+    out += ch;
+  }
+  return out;
+}
+
 export async function saveProgressToCloud(uid: string, save: SavePayload): Promise<void> {
   const path = `saves/${uid}`;
   try {
-    const settingsJson = JSON.stringify(save.settings).slice(0, 3900);
-    const activeRunJson = save.activeRun ? JSON.stringify(save.activeRun).slice(0, 23500) : '';
+    const settingsJson = truncateUtf8(JSON.stringify(save.settings), 3900);
+    const activeRunJson = save.activeRun ? truncateUtf8(JSON.stringify(save.activeRun), 23500) : '';
+    const unique = (list: string[], cap: number) => Array.from(new Set(list)).slice(0, cap);
     const payload = {
       ownerId: uid,
-      unlockedHeroes: save.unlockedHeroes.slice(0, 16),
-      completedHeroes: save.completedHeroes.slice(0, 16),
+      unlockedHeroes: unique(save.unlockedHeroes, 16),
+      completedHeroes: unique(save.completedHeroes, 16),
       heroEndings: save.heroEndings,
-      corkboardClues: save.corkboardClues.slice(0, 64),
-      achievements: save.achievements.slice(0, 64),
+      corkboardClues: unique(save.corkboardClues, 16),
+      achievements: unique(save.achievements, 10),
       totalScore: Math.max(0, Math.min(100000, Math.round(save.totalScore))),
       bestSanity: Math.max(0, Math.min(100, Math.round(save.bestSanity))),
       biggestChaos: Math.max(0, Math.min(10000, Math.round(save.biggestChaos))),

@@ -8,5 +8,3 @@ coverage/
 *.map
 *.d.ts
 *.tsbuildinfo
-src/
-__tests__/
