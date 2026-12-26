@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#d9843b"/>
+      <stop offset="100%" stop-color="#4f2f24"/>
+    </radialGradient>
+    <filter id="pp" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.94 0 0 0  0 0 0.84 0 0  0 0 0 0.06 0" in="n" result="t"/>
+      <feBlend in="SourceGraphic" in2="t" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="28" fill="url(#pbg)" filter="url(#pp)"/>
+  <circle cx="42" cy="40" r="3" fill="#fff7d6" opacity="0.6"/>
+  <circle cx="215" cy="54" r="4" fill="#fff7d6" opacity="0.5"/>
+  <circle cx="204" cy="196" r="3" fill="#fff7d6" opacity="0.4"/>
+  
+  <path d="M44,256 Q56,184 128,182 Q200,184 212,256 Z" fill="#2d5a3c" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M100,186 L128,218 L156,186" fill="#e05a47" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="110" y="162" width="36" height="32" rx="10" fill="#f2c8a2" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <ellipse cx="128" cy="122" rx="52" ry="58" fill="#f2c8a2" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M70,114 L82,62 L106,74 L124,46 L146,70 L170,56 L184,114 Q166,80 128,82 Q90,80 70,114 Z" fill="#4a2e1e" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  
+  <ellipse cx="107" cy="120" rx="5" ry="6" fill="#2a1d15"/>
+  <ellipse cx="149" cy="120" rx="5" ry="6" fill="#2a1d15"/>
+  <circle cx="109" cy="118" r="1.8" fill="#fff"/>
+  <circle cx="151" cy="118" r="1.8" fill="#fff"/>
+  <rect x="92" y="110" width="30" height="22" rx="6" fill="none" stroke="#2a1d15" stroke-width="3.5"/><rect x="134" y="110" width="30" height="22" rx="6" fill="none" stroke="#2a1d15" stroke-width="3.5"/><line x1="122" y1="120" x2="134" y2="120" stroke="#2a1d15" stroke-width="3"/>
+  <ellipse cx="93" cy="138" rx="9" ry="5" fill="#e67c6e" opacity="0.45"/>
+  <ellipse cx="163" cy="138" rx="9" ry="5" fill="#e67c6e" opacity="0.45"/>
+  <path d="M128,124 L123,139 L132,140" fill="none" stroke="#2a1d15" stroke-width="3" stroke-linecap="round"/>
+  
+  <rect x="110" y="148" width="36" height="12" rx="5" fill="#fff" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="168" y="175" width="46" height="58" rx="4" fill="#fff2cc" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/><line x1="176" y1="192" x2="206" y2="192" stroke="#a8322d" stroke-width="3"/><line x1="176" y1="205" x2="204" y2="205" stroke="#2a1d15" stroke-width="2.5"/><line x1="176" y1="218" x2="200" y2="218" stroke="#2a1d15" stroke-width="2.5"/>
+
+  
+  <rect x="6" y="6" width="244" height="244" rx="24" fill="none" stroke="#f2b14f" stroke-width="5" opacity="0.72"/>
+  <rect x="2" y="2" width="252" height="252" rx="26" fill="none" stroke="#2a1d15" stroke-width="4"/>
+</svg>

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --bg-deep: #1a1310;
+  --bg-panel: #2b1f19;
+  --bg-parchment: #f6e9ce;
+  --ink: #2a1d15;
+  --amber: #f2b14f;
+  --crimson: #a8322d;
+  --pine: #2d5a3c;
+  --twilight: #243554;
+}
+
+@layer base {
+  body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at top, #2c2019 0%, #16100d 72%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-storybook {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+}
+
+.storybook-card {
+  background: linear-gradient(180deg, rgba(48, 34, 26, 0.96) 0%, rgba(30, 21, 16, 0.98) 100%);
+  border: 2px solid rgba(242, 177, 79, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 240, 200, 0.12);
+}
+
+.parchment-panel {
+  background: linear-gradient(180deg, #faf0da 0%, #ecdbb6 100%);
+  color: #2a1d15;
+  border: 3px solid #2a1d15;
+  box-shadow: 0 8px 0 rgba(42, 29, 21, 0.55), 0 18px 36px rgba(0, 0, 0, 0.4);
+}
+
+.hotspot-pulse {
+  animation: hotspotGlow 2.4s ease-in-out infinite;
+}
+
+@keyframes hotspotGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 224, 130, 0.65), 0 0 16px rgba(242, 177, 79, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 224, 130, 0), 0 0 24px rgba(255, 224, 130, 0.85); }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-pulse {
+    animation: none;
+  }
+}
+
+/* Custom warm scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1d1511;
+}
+::-webkit-scrollbar-thumb {
+  background: #7c5838;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c98f46;
+}

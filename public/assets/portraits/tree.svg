@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <radialGradient id="pbg" cx="50%" cy="38%" r="72%">
+      <stop offset="0%" stop-color="#2e5842"/>
+      <stop offset="100%" stop-color="#172d32"/>
+    </radialGradient>
+    <filter id="pp" x="0%" y="0%" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 0.94 0 0 0  0 0 0.84 0 0  0 0 0 0.06 0" in="n" result="t"/>
+      <feBlend in="SourceGraphic" in2="t" mode="multiply"/>
+    </filter>
+  </defs>
+  <rect width="256" height="256" rx="28" fill="url(#pbg)" filter="url(#pp)"/>
+  <circle cx="42" cy="40" r="3" fill="#fff7d6" opacity="0.6"/>
+  <circle cx="215" cy="54" r="4" fill="#fff7d6" opacity="0.5"/>
+  <circle cx="204" cy="196" r="3" fill="#fff7d6" opacity="0.4"/>
+  
+        <rect x="108" y="196" width="40" height="60" fill="#6b4426" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="128,26 42,208 214,208" fill="#28633e" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="128,26 62,155 194,155" fill="#32784b" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="128,26 84,104 172,104" fill="#3d8c59" stroke="#2a1d15" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+        <polygon points="128,6 135,24 154,24 138,36 144,54 128,42 112,54 118,36 102,24 121,24" fill="#ffd859" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="108" cy="134" rx="10" ry="11" fill="#fff8e8" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <ellipse cx="148" cy="134" rx="10" ry="11" fill="#fff8e8" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="110" cy="135" r="4.5" fill="#2a1d15"/>
+        <circle cx="150" cy="135" r="4.5" fill="#2a1d15"/>
+        <path d="M108,162 Q128,154 148,162" fill="none" stroke="#2a1d15" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="78" cy="186" r="10" fill="#e0483a" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="176" cy="182" r="11" fill="#ffd466" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="128" cy="192" r="9" fill="#6dc0f5" stroke="#2a1d15" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        
+  
+  <rect x="6" y="6" width="244" height="244" rx="24" fill="none" stroke="#f2b14f" stroke-width="5" opacity="0.72"/>
+  <rect x="2" y="2" width="252" height="252" rx="26" fill="none" stroke="#2a1d15" stroke-width="4"/>
+</svg>
