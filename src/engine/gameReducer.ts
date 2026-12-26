@@ -11,7 +11,14 @@ import type {
   TimeSlot,
   Verb,
 } from '../types/game';
-import { DIFFICULTY_PRESETS, getKarmaBadge, pickText, STARTER_HERO_IDS } from '../data/localization';
+import {
+  DIFFICULTY_PRESETS,
+  getKarmaBadge,
+  pickText,
+  SEASONAL_MINI_EVENTS,
+  STARTER_HERO_IDS,
+  VERB_FALLBACK_LINES,
+} from '../data/localization';
 import { getHeroById, PLAYABLE_HERO_IDS } from '../data/heroes';
 
 export const SAVE_STORAGE_KEY = 'alsobejgli_save_v1';
@@ -422,6 +429,52 @@ export function performHotspotAction(
     };
   }
 
+  // 5b. Classic LucasArts verb humor when player deliberately uses PUSH/PULL/OPEN/CLOSE/GIVE/TALK on a non-matching prop
+  const hasPuzzleHandler = Boolean(hotspot.interactSetFlag || hotspot.interactUnlockClueId || hotspot.interactUnlockHeroId || hotspot.interactTriggerEndingId || hotspot.interactSceneId);
+  if (verb === 'GIVE' && !selectedItemId) {
+    return {
+      save: {
+        ...save,
+        activeRun: {
+          ...run,
+          logSpeaker: 'bejgli',
+          logMessage: pickText(VERB_FALLBACK_LINES.GIVE, lang, spice),
+        },
+      },
+      sound: 'funny',
+    };
+  }
+  if (verb === 'TALK' && !hotspot.dialogueId) {
+    return {
+      save: {
+        ...save,
+        activeRun: {
+          ...run,
+          logSpeaker: run.heroId,
+          logMessage: pickText(VERB_FALLBACK_LINES.TALK_PROP, lang, spice),
+        },
+      },
+      sound: 'funny',
+    };
+  }
+  if (
+    (verb === 'PUSH' || verb === 'PULL' || verb === 'OPEN' || verb === 'CLOSE') &&
+    hotspot.defaultVerb !== verb &&
+    !hasPuzzleHandler
+  ) {
+    return {
+      save: {
+        ...save,
+        activeRun: {
+          ...run,
+          logSpeaker: 'bejgli',
+          logMessage: pickText(VERB_FALLBACK_LINES[verb], lang, spice),
+        },
+      },
+      sound: 'funny',
+    };
+  }
+
   // 6. Standard interaction (also triggers clues/unlocks/flags/soft-fails)
   let nextRun = applyDelta(
     {
@@ -567,15 +620,30 @@ export function finishHeroEnding(save: SavePayload, endingId: string): ActionRes
   };
 }
 
-export function travelToScene(save: SavePayload, sceneId: SceneId): ActionResult {
+export function travelToScene(save: SavePayload, sceneId: SceneId, randomRoll?: number): ActionResult {
   const run = save.activeRun;
   if (!run) return { save, sound: 'click' };
   const hero = getHeroById(run.heroId);
   if (!hero.scenes[sceneId]) return { save, sound: 'click' };
-  const nextRun = advanceTime({ ...run, sceneId, activeDialogueId: null }, save.settings);
+  let nextRun = advanceTime({ ...run, sceneId, activeDialogueId: null }, save.settings);
+  let toast: ActionResult['toast'];
+  let sound: ActionResult['sound'] = 'door';
+
+  const roll = randomRoll ?? Math.random();
+  if (save.settings.customDifficulty.disasterFrequency >= 60 && roll < 0.22) {
+    const evtIdx = Math.floor(((randomRoll ?? Math.random()) * SEASONAL_MINI_EVENTS.length)) % SEASONAL_MINI_EVENTS.length;
+    const evt = SEASONAL_MINI_EVENTS[Math.max(0, evtIdx)];
+    const msg = pickText(evt.text, save.settings.lang, save.settings.spice);
+    nextRun = applyDelta({ ...nextRun, logSpeaker: 'bejgli', logMessage: msg }, evt.delta, save.settings);
+    const sf = checkSoftFail(nextRun, save.settings);
+    nextRun = sf.run;
+    toast = { kind: sf.triggeredTitle ? 'softfail' : 'info', text: msg.slice(0, 72) + (msg.length > 72 ? '…' : '') };
+    sound = 'funny';
+  }
   return {
     save: { ...save, activeRun: nextRun, updatedAt: new Date().toISOString() },
-    sound: 'door',
+    sound,
+    toast,
   };
 }
 

@@ -22,19 +22,19 @@ export const TRUE_ENDING_HERO: HeroDef = {
     '16 heroes, one pitch-dark panel stairwell, candles, and the 2019 Cursed Bejgli.'
   ),
   intro: sp(
-    'Kattints a gyertyákra, beszélgess a Morcos Bácsival és az Angyal Gyakornokkal, majd egyétek meg együtt az Elátkozott Bejglit!',
-    '23:45. Sötét van. A lift áll. Mind a 16 hős kint van a lépcsőházban. Ideje lezárni a 2019-es átkot!',
+    '1) Vedd fel a gyufát és kombináld a gyertyával · 2) Gyújtsd fel a lámpát · 3) Morcos Bácsi & Angyal · 4) Oszd meg a Bejglit!',
+    '23:45. Sötét van. A lift áll. Mind a 16 hős kint van a lépcsőházban. Kombináld a gyertyát + gyufát, és törd meg a 2019-es átkot!',
     'Ha most sem eszi meg senki a Bejglit, újabb hét évig kísért!'
-  , 'Light the candles, honor Grumpy Uncle’s secret kindness, hear the Angel’s audit, and finally eat the Cursed Bejgli with love!',
-    '11:45 PM. Power out. Elevator stopped. All 16 heroes in one staircase. Break the 2019 curse!',
+  , '1) Pick up matches & combine with candles · 2) Light the stairwell · 3) Uncle & Angel · 4) Share the Cursed Bejgli with love!',
+    '11:45 PM. Power out. All 16 heroes in one stairwell. Combine Candles + Matches to start the miracle!',
     'Eat the darn pastry together before it regifts itself into 2033!'
   ),
   hint: sp(
-    '1) Gyújts gyertyát · 2) Beszélj a Morcos Bácsival · 3) Angyal audit · 4) Kattints a Bejglire!',
-    'Szedd össze a három gyertyapontot, majd oszd meg a Bejglit mind a 16 hőssel!',
+    'Vedd fel a csillagszóró gyufát (bal oldalt), kombináld a gyertyával, használd a lámpán, aztán beszélj mindhárom hőssel!',
+    'Gyufa + Gyertya = Világosság → Morcos Bácsi → Angyal audit → Használd a 2019-es cetlit a Bejglin!',
     'Szívre, nem Excelre!'
-  , '1) Share the candles · 2) Honor Grumpy Uncle · 3) Read the Angel’s report · 4) Share the Bejgli!',
-    'Hear Uncle’s reveal, the Angel’s verdict, then eat the 2019 Bejgli together!',
+  , 'Grab matches, combine with candles, use on the stairwell lantern, then Uncle → Angel → use 2019 Note on Bejgli!',
+    'Matches + Candles → Lantern → Uncle → Angel → Break the 2019 curse!',
     'Zero Excel. Pure warmth.'
   ),
   startingStats: { budget: 0, sanity: 92, harmony: 98, spirit: 100 },
@@ -42,6 +42,7 @@ export const TRUE_ENDING_HERO: HeroDef = {
   startingSceneId: 'panel_staircase',
   unlockedByHint: txt('Mind a 16 karakter teljesítése után nyílik meg', 'Unlocks after completing all 16 heroes'),
   checklist: [
+    { id: 'te_lights', label: txt('Világítsd meg a lépcsőházat', 'Light the dark stairwell'), doneFlag: 'te_lights_on' },
     { id: 'te_uncle', label: txt('Derítsd ki Morcos Bácsi titkát', "Reveal Grumpy Uncle's good deeds"), doneFlag: 'te_uncle_done' },
     { id: 'te_angel', label: txt('Hallgasd meg az égi jelentést', "Hear the Angel's final audit"), doneFlag: 'te_angel_done' },
     { id: 'te_bejgli', label: txt('Oszd meg az Elátkozott Bejglit', 'Share the Cursed Bejgli with love'), doneFlag: 'te_bejgli_done' },
@@ -49,14 +50,38 @@ export const TRUE_ENDING_HERO: HeroDef = {
   items: {
     candles: {
       id: 'candles', icon: '🕯️', name: txt('Meleg gyertyák', 'Warm Stairwell Candles'),
-      description: sp('Arany fénnyel festik be a lépcsőházat.', 'Fényesebb, mint 48 000 LED.', 'Legalább ez sosem csapja le a biztosítékot.', 'Painting the stairwell gold.', 'Brighter than 48,000 LEDs.', 'Zero tripped breakers.'),
+      description: sp('Már csak egy kis gyufa kell hozzá!', 'Fényesebb, mint 48 000 LED — ha meggyújtod.', 'Kombináld a gyufával!', 'Just needs a match to glow!', 'Brighter than 48,000 LEDs once lit.', 'Combine with matches!'),
+    },
+    sparkler_matches: {
+      id: 'sparkler_matches', icon: '🔥', name: txt('Csillagszóró gyufa', 'Sparkler Matches'),
+      description: sp('LED-Szomszéd tartalék doboza!', 'Kombináld a gyertyákkal!', 'Egy szikra és jön a varázs.', 'LED Neighbor’s emergency backup box!', 'Combine with the candles!', 'Instant stairwell magic.'),
+    },
+    lit_candles: {
+      id: 'lit_candles', icon: '✨', name: txt('Égő gyertyakoszorú', 'Lit Candle Circle'),
+      description: sp('Arany fénnyel festik be a lépcsőházat!', 'Használd a lépcsőházi lámpatartón!', 'Még a lift is irigyli.', 'Paints the stairwell pure gold!', 'Use on the stairwell lantern!', 'Peak cozy.'),
     },
     first_recipe: {
       id: 'first_recipe', icon: '📜', name: txt('A 2019-es cetli', 'The 2019 Note'),
-      description: sp('„Aki szereti, annak nem reped.”', 'Minden ide vezetett.', 'A legédesebb titok.', '"It only waits to be shared with love."', 'Everything led right here.', 'Pure warmth.'),
+      description: sp('„Aki szereti, annak nem reped.”', 'Használd az Elátkozott Bejglin!', 'Minden ide vezetett.', '"It only waits to be shared with love."', 'Use on the Cursed Bejgli!', 'Pure warmth.'),
     },
   },
-  combines: [],
+  combines: [
+    {
+      itemA: 'candles',
+      itemB: 'sparkler_matches',
+      resultId: 'lit_candles',
+      consumeInputs: true,
+      message: sp(
+        'Patt! Arany fénnyel fellobbantak a gyertyák — tedd őket a lépcsőházi tartóra!',
+        'Fény a sötétben! 48 000 LED helyett 16 mosolygó arc ragyog fel.',
+        'Hivatalos varázslat! Irány a lámpatartó!'
+      , 'Whoosh! Golden candlelight blooms — place it on the stairwell lantern!',
+        'Light in the blackout! 16 glowing smiles beat 48,000 LEDs any night.',
+        'Curse-breaker phase 1 armed! Use on the lantern!'
+      ),
+      delta: { spirit: 12, harmony: 10, score: 250 },
+    },
+  ],
   scenes: {
     panel_staircase: {
       sceneId: 'panel_staircase',
@@ -65,6 +90,28 @@ export const TRUE_ENDING_HERO: HeroDef = {
       ambientText: txt('Gyertyafény, nevetés és koccintás.', 'Candlelight, laughter, and cozy warmth.'),
       exits: ['countryside_street'],
       hotspots: [
+        {
+          id: 'te_matches_spot', x: 14, y: 66, w: 12, h: 14, icon: '🔥', label: txt('Gyufásdoboz', 'Sparkler Matches'),
+          defaultVerb: 'PICKUP', pickupItemId: 'sparkler_matches', pickupOnce: true, hiddenWhenFlag: 'te_got_matches',
+          look: sp('LED-Szomszéd ide tette biztonság esetére!', 'Aranyos régi gyufásdoboz.', 'Kombináld a gyertyáiddal!', 'Stashed here by LED Neighbor just in case!', 'Combine with your candles!', 'Classic analog backup.'),
+          pickupMessage: sp('Megszerezted a gyufát! Kombináld a gyertyákkal!', 'Gyufa + Gyertya = Csoda!', 'Életmentő tűz!', 'Picked up matches! Combine them with your candles!', 'Combine Matches + Candles!', 'Light is coming!'),
+          interactSetFlag: 'te_got_matches',
+        },
+        {
+          id: 'te_lantern_spot', x: 50, y: 24, w: 14, h: 14, icon: '🏮', label: txt('Lépcsőházi tartó', 'Stairwell Lantern'),
+          defaultVerb: 'USE',
+          look: sp('Ide állíthatod az égő gyertyákat!', 'Tedd ide a gyertyakoszorút, hogy mindenki lássa egymást!', '16 ember egy arany fénykörben.', 'Perfect spot to hang the lit candle circle!', 'Use the Lit Candle Circle here!', 'Gold glow for all 16 heroes.'),
+          useItemId: 'lit_candles', useItemConsume: true, useItemSetFlag: 'te_lights_on',
+          useItemDelta: { spirit: 20, harmony: 20, karma: 15, score: 400 },
+          useItemMessage: sp(
+            'A gyertyák beragyogták az egész lépcsőházat! Mind a 16 hős egyszerre sóhajtott fel boldogan!',
+            'Milyen meleg, csodálatos fény! A LED-szomszéd csendben mosolygott: „Talán ez a legszebb világításom.”',
+            'Áram: 0%. Varázslat: 1000%. Hallgasd meg Morcos Bácsit és az Angyalt!'
+          , 'Warm gold flooded the entire stairwell — all 16 heroes gasped with pure joy!',
+            'LED Neighbor whispered: "Honestly… these candles beat my 48,000 bulbs."',
+            'Electricity: 0%. Magic: 1000%. Now talk to Uncle, Angel, and the Bejgli!'
+          ),
+        },
         {
           id: 'te_uncle_spot', x: 24, y: 54, w: 18, h: 28, icon: '🧓', label: txt('Morcos Bácsi (16 hős)', 'Grumpy Uncle & All 16'),
           isCharacter: true, portrait: 'grumpyuncle', dialogueId: 'te_dlg_uncle',
@@ -78,6 +125,16 @@ export const TRUE_ENDING_HERO: HeroDef = {
         {
           id: 'te_bejgli_spot', x: 50, y: 66, w: 20, h: 24, icon: '🥐', label: txt('Az Elátkozott Bejgli', 'The Cursed Bejgli'),
           isCharacter: true, portrait: 'bejgli', dialogueId: 'te_dlg_bejgli',
+          useItemId: 'first_recipe', useItemConsume: true, useItemSetFlag: 'te_bejgli_done',
+          useItemDelta: { karma: 35, spirit: 30, score: 1200 },
+          useItemMessage: sp(
+            'Felolvastátok a 2019-es cetlit: „Aki szereti, annak nem reped.” A 16 hős együtt vágta fel a bejglit — frissebb volt, mint valaha!',
+            'A 2019-es átok végleg megtört! Nem maradt egy morzsa sem — csak nevetés!',
+            'VÉGRE ITTHON! Irány a falusi utca a tűzijátékhoz!'
+          , 'You read the 2019 note aloud: "It only waits to be shared with love." Sixteen equal slices later, the curse vanished in smiles!',
+            'The 2019 regifting curse shattered completely — tasted fresh out of Grandma’s oven!',
+            'Finally home! Step out to the Village Street for the midnight fireworks!'
+          ),
           look: sp('2019 óta várt erre a pillanatra.', 'Egyenesen a szívedbe.', 'Készen áll, hogy végre szeretetből megegyétek!', 'Waiting since 2019 for this exact heartbeat.', 'Finally coming home.', 'Ready to be shared with love at last!'),
         },
       ],

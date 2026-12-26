@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Download, Share2, Trophy, X } from 'lucide-react';
 import type { EndingDef, HeroDef, SavePayload } from '../types/game';
+import { HERO_MAP } from '../data/heroes';
 import { getHeroName, getKarmaBadge, pickText, UI_COPY } from '../data/localization';
 import { PORTRAIT_ASSETS } from '../data/assets';
 
@@ -197,15 +198,18 @@ export function ReportCardModal({
 
         <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#f2b14f]/20">
           <div className="flex flex-wrap gap-2">
-            {ending.unlockHeroIds.map((nextId) => (
-              <button
-                key={nextId}
-                onClick={() => onPlayNext(nextId)}
-                className="rounded-xl px-3 py-1.5 bg-[#a8322d] hover:bg-[#c43e38] border border-[#ffd859] text-xs font-extrabold text-white cursor-pointer"
-              >
-                ▶ {lang === 'hu' ? 'Következő' : 'Play Next'}: {nextId}
-              </button>
-            ))}
+            {ending.unlockHeroIds.map((nextId) => {
+              const nextHero = HERO_MAP[nextId];
+              return (
+                <button
+                  key={nextId}
+                  onClick={() => onPlayNext(nextId)}
+                  className="rounded-xl px-3 py-1.5 bg-[#a8322d] hover:bg-[#c43e38] border border-[#ffd859] text-xs font-extrabold text-white cursor-pointer"
+                >
+                  ▶ {lang === 'hu' ? 'Következő' : 'Play Next'}: {nextHero ? getHeroName(nextHero.names, namingStyle, lang) : nextId}
+                </button>
+              );
+            })}
           </div>
           <button
             onClick={onBackToHeroes}

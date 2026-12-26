@@ -255,6 +255,7 @@ export default function App() {
             activeVerb={activeVerb}
             onSelectVerb={setActiveVerb}
             onInteract={handleInteract}
+            onTravel={handleTravel}
           />
 
           <InventoryBar

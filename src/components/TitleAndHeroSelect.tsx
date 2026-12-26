@@ -1,8 +1,10 @@
-import { Lock, LogIn, LogOut, Pin, Play, Settings, Sparkles, Trophy } from 'lucide-react';
+import { useState } from 'react';
+import { Award, Lock, LogIn, LogOut, Pin, Play, Settings, Sparkles, Trophy } from 'lucide-react';
 import type { HeroId, PlayableHeroId, SavePayload } from '../types/game';
 import { PLAYABLE_HEROES, TRUE_ENDING_HERO } from '../data/heroes';
 import { PORTRAIT_ASSETS } from '../data/assets';
 import { getHeroName, getKarmaBadge, pickText, UI_COPY } from '../data/localization';
+import { ACHIEVEMENTS } from '../data/world';
 
 interface TitleAndHeroSelectProps {
   save: SavePayload;
@@ -32,6 +34,7 @@ export function TitleAndHeroSelect({
   onSignOut,
 }: TitleAndHeroSelectProps) {
   const { lang, spice, namingStyle } = save.settings;
+  const [showTrophies, setShowTrophies] = useState(false);
   const completedCount = save.completedHeroes.length;
   const all16Done = completedCount >= 16;
   const badge = getKarmaBadge(save.karma, lang);
@@ -141,10 +144,40 @@ export function TitleAndHeroSelect({
               >
                 {lang === 'hu' ? 'Stílus' : 'Tone'}: {spice.toUpperCase()} · {save.settings.controlMode.toUpperCase()}
               </button>
+              <button
+                onClick={() => setShowTrophies((v) => !v)}
+                className="flex items-center gap-1.5 rounded-2xl px-4 py-2.5 bg-[#5c3f1c]/90 hover:bg-[#785224] border border-[#ffd859]/50 text-[#fff4d4] font-bold text-sm cursor-pointer"
+              >
+                <Award className="w-4 h-4 text-[#ffd859]" />
+                <span>{lang === 'hu' ? 'Jelvények' : 'Badges'}: {save.achievements.length}/{ACHIEVEMENTS.length}</span>
+              </button>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Collapsible Achievements Trophy Shelf */}
+      {showTrophies && (
+        <section className="storybook-card rounded-2xl p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+          {ACHIEVEMENTS.map((a) => {
+            const earned = save.achievements.includes(a.id);
+            return (
+              <div
+                key={a.id}
+                className={`rounded-xl p-2.5 border text-left transition-all ${
+                  earned
+                    ? 'bg-[#2d4a35]/85 border-[#ffd859]/70 text-[#fff5da]'
+                    : 'bg-[#1c1410]/70 border-[#f2b14f]/20 text-[#9c8770] opacity-70'
+                }`}
+              >
+                <div className="text-lg leading-none mb-1">{earned ? a.icon : '🔒'}</div>
+                <div className="font-storybook text-xs font-extrabold">{a.title[lang]}</div>
+                <div className="text-[11px] leading-snug mt-0.5">{a.desc[lang]}</div>
+              </div>
+            );
+          })}
+        </section>
+      )}
 
       {/* True Ending Card (Unlocks after all 16) */}
       <button

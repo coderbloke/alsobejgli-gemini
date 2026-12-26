@@ -373,14 +373,34 @@ export const GROUP_1_HEROES: HeroDef[] = [
         choices: [
           {
             id: 'c_boss_socks', label: txt('Add át a csillogó arany zoknit!', 'Give the glitter gold socks!'),
-            requiresFlag: 'got_mgr_socks', setFlag: 'mgr_office_done',
+            requiresFlag: 'got_mgr_socks', setFlag: 'mgr_office_done', nextNodeId: 'dlg_mgr_boss_2',
             unlockHeroId: 'boss', delta: { harmony: 15, spirit: 15, karma: 10, score: 250 },
             response: sp('Nagyon boldog! "Ez életem legszebb karácsonyi zoknija!" (Főnök feloldva!)', 'A főnök elérzékenyült. "A bónuszt is megnézem!" (Főnök feloldva!)', 'Egy könnycsepp gördült le a KPI-táblára. (Főnök feloldva!)', 'Beaming! "The finest festive socks in Q4!" (Boss unlocked!)', 'Surprisingly moved. "Wait… I actually love these." (Boss unlocked!)', 'One single tear landed on the KPI chart. (Boss unlocked!)'),
           },
           {
             id: 'c_boss_sheet', label: txt('Mutasd meg az Excel-tábládat', 'Show your holiday spreadsheet'),
-            setFlag: 'mgr_office_done', delta: { budget: 12000, sanity: -8, score: 140 },
+            setFlag: 'mgr_office_done', nextNodeId: 'dlg_mgr_boss_2',
+            delta: { budget: 12000, sanity: -8, score: 140 },
             response: sp('Lelkesen bólogat és ad egy kis céges bónuszt!', '"Imádom a formázást! Nesze egy kis ünnepi támogatás!"', '"Kinevezlek Ünnepi Alelnöknek! Fizetésemelés: egy bögre."', 'So impressed they chip in a festive bonus!', '"Gorgeous conditional formatting! Here’s a little bonus!"', '"You’re now VP of Festive Chaos. Bonus: one biscuit."'),
+          },
+        ],
+      },
+      dlg_mgr_boss_2: {
+        id: 'dlg_mgr_boss_2', speaker: 'boss', portrait: 'boss',
+        speakerName: txt('Munkamániás Főnök', 'Workaholic Boss'),
+        text: sp(
+          'Halkan mondom… nézd meg a fénymásoló melletti blokkot is. És idén kapcsolj ki időben, jó?',
+          'Negyedéves parancs: dec 24-én délután 2-től szigorúan tilos az e-mail!',
+          'Ígérem, én sem nyitom ki a Slack-et januárig… na jó, csak kétszer… jó, egyszer sem!'
+        , 'Between us… check the receipt by the copier. And actually log off on time this year, okay?',
+          'Executive order: zero work emails after 2 PM on Christmas Eve!',
+          'I solemnly swear not to touch Slack till January… fine, lock my laptop in the trunk.'
+        ),
+        choices: [
+          {
+            id: 'c_boss_2_warm', isKindness: true, label: txt('„Köszönöm! Boldog pihenést Önnek is!”', '"Thank you! Have a truly restful holiday!"'),
+            delta: { karma: 10, sanity: 12, harmony: 8, score: 120 },
+            response: sp('Visszamosolyog — máris nyugodtabb az iroda!', 'Két megkönnyebbült sóhaj a nyomtató mellett.', 'Emberség-bónusz: +12 nyugalom!', 'Warm genuine smile — the whole office exhales!', 'Two relieved sighs beside the printer.', 'Humanity unlocked: +12 Sanity!'),
           },
         ],
       },
@@ -569,15 +589,35 @@ export const GROUP_1_HEROES: HeroDef[] = [
         choices: [
           {
             id: 'c_tree_ally', label: txt('Dorombolj egy kedveset (Szövetség!)', 'Purr politely (Form alliance!)'),
-            isKindness: true, setFlag: 'cat_tree_met', unlockClueId: 'clue_cirmi_paw', unlockHeroId: 'tree',
+            isKindness: true, setFlag: 'cat_tree_met', nextNodeId: 'dlg_cat_tree_2',
+            unlockClueId: 'clue_cirmi_paw', unlockHeroId: 'tree',
             delta: { harmony: 15, spirit: 15, karma: 12, score: 250 },
             response: sp('Boldog tűlevél-zizegés! Az Érző Fenyőfa feloldva!', 'Közös szövetség megkötve! Feloldva: Az Érző Fenyőfa!', 'A fenyő és a macska egyesült. Feloldva: Fenyőfa!', 'Happy pine-needle rustle! Sentient Tree unlocked!', 'Treaty signed in sap and fur! Sentient Tree unlocked!', 'Unstoppable alliance formed. Sentient Tree unlocked!'),
           },
           {
             id: 'c_tree_rib', label: txt('Ajándékozz neki egy piros szalagot!', 'Gift the shiny red ribbon!'),
-            requiresFlag: 'got_cat_ribbon', setFlag: 'cat_tree_met', unlockHeroId: 'tree', isKindness: true,
+            requiresFlag: 'got_cat_ribbon', setFlag: 'cat_tree_met', nextNodeId: 'dlg_cat_tree_2',
+            unlockHeroId: 'tree', isKindness: true,
             delta: { spirit: 22, karma: 16, score: 300 },
             response: sp('A fa elérzékenyül: „Milyen szép új dísz!”', 'Egy kis szalag, óriási béke!', 'Az év legaranyosabb békekötése.', 'The tree blushes: "My favorite ornament ever!"', 'A tiny bow forged eternal peace.', 'Honestly adorable. +16 karma!'),
+          },
+        ],
+      },
+      dlg_cat_tree_2: {
+        id: 'dlg_cat_tree_2', speaker: 'tree', portrait: 'tree', speakerName: txt('Érző Fenyőfa', 'Sentient Pine Tree'),
+        text: sp(
+          'Ha elfáradsz, gyere nyugodtan szundikálni a meleg alsó ágaim közé!',
+          'Megállapodtunk: én tartom a fényeket, te pedig távol tartod a porszívót.',
+          'Mancsot rá, főnök — dec 25-től hivatalosan miénk a nappali.'
+        , 'Whenever you want a cozy nap, my lower branches are wide open!',
+          'Deal sealed: I guard the lights, you intimidate the vacuum cleaner.',
+          'Paw shake, boss — we officially own this living room through Epiphany.'
+        ),
+        choices: [
+          {
+            id: 'c_tree_2_purr', isKindness: true, label: txt('Lassú pislogás (Örök barátság)', 'Slow blink (Eternal pact)'),
+            delta: { karma: 8, harmony: 10, spirit: 10, score: 120 },
+            response: sp('Boldog miau és fenyőillat!', 'Tökéletes együttműködés!', 'Legendás szövetség!', 'Cozy purr and fresh pine scent!', 'Iconic union!', 'Legendary alliance!'),
           },
         ],
       },

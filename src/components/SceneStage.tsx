@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import type { ActiveRun, GameSettings, HeroDef, HotspotDef, SceneDef, Verb } from '../types/game';
+import type { ActiveRun, GameSettings, HeroDef, HotspotDef, SceneDef, SceneId, Verb } from '../types/game';
 import { PORTRAIT_ASSETS, SCENE_ASSETS } from '../data/assets';
 import { PARODY_ADS, pickText, VERB_LABELS } from '../data/localization';
+import { WORLD_LOCATIONS } from '../data/world';
 
 interface SceneStageProps {
   hero: HeroDef;
@@ -12,6 +13,7 @@ interface SceneStageProps {
   activeVerb: Verb;
   onSelectVerb: (v: Verb) => void;
   onInteract: (hotspot: HotspotDef, verb: Verb) => void;
+  onTravel?: (sceneId: SceneId) => void;
 }
 
 const SCUMM_VERBS: Verb[] = ['LOOK', 'TALK', 'PICKUP', 'USE', 'GIVE', 'PUSH', 'PULL', 'OPEN', 'CLOSE'];
@@ -26,6 +28,7 @@ export function SceneStage({
   activeVerb,
   onSelectVerb,
   onInteract,
+  onTravel,
 }: SceneStageProps) {
   const { lang, spice, controlMode, highlightHotspots, reducedMotion } = settings;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -285,6 +288,29 @@ export function SceneStage({
           </div>
         </div>
       </div>
+
+      {/* Quick-Travel Exit Bar */}
+      {onTravel && scene.exits && scene.exits.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1.5 px-1">
+          <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#d9bd93] mr-1">
+            🚪 {lang === 'hu' ? 'Tovább:' : 'Go to:'}
+          </span>
+          {scene.exits
+            .filter((exitId) => Boolean(hero.scenes[exitId]))
+            .map((exitId) => {
+              const loc = WORLD_LOCATIONS[exitId];
+              return (
+                <button
+                  key={exitId}
+                  onClick={() => onTravel(exitId)}
+                  className="rounded-xl px-3 py-1 bg-[#2f4161]/90 hover:bg-[#3f5985] border border-[#6dc0f5]/40 text-xs font-bold text-[#e6f3ff] transition-colors cursor-pointer"
+                >
+                  → {loc.name[lang]}
+                </button>
+              );
+            })}
+        </div>
+      )}
 
       {/* Classic 9-Verb SCUMM Bar (when selected in settings) */}
       {controlMode === 'scumm' && (

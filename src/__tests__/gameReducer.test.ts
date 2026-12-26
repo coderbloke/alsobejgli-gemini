@@ -94,4 +94,37 @@ describe('Game Reducer Engine', () => {
     expect(res.save.achievements).toContain('all_16');
     expect(res.save.achievements).toContain('true_ending');
   });
+
+  it('gives witty SCUMM fallback humor for PUSH/PULL/TALK on inanimate props', () => {
+    let save = createInitialSave('en');
+    save = startHeroRun(save, 'manager');
+    const living = getHeroById('manager').scenes.panel_living!;
+    const prop = { ...living.hotspots[0], id: 'plain_prop', dialogueId: undefined, interactSetFlag: undefined, interactUnlockClueId: undefined, interactUnlockHeroId: undefined, interactTriggerEndingId: undefined, interactSceneId: undefined };
+
+    const pushRes = performHotspotAction(save, prop, 'PUSH', null);
+    expect(pushRes.sound).toBe('funny');
+    expect(pushRes.save.activeRun!.logMessage?.toLowerCase()).toContain('push');
+
+    const talkRes = performHotspotAction(save, prop, 'TALK', null);
+    expect(talkRes.sound).toBe('funny');
+    expect(talkRes.save.activeRun!.logMessage?.length).toBeGreaterThan(10);
+  });
+
+  it('triggers seasonal mini-events when disasterFrequency is high and supports True Ending candle combine', () => {
+    let save = setDifficultyPreset(createInitialSave('en'), 'hungarian');
+    save = startHeroRun(save, 'manager');
+    const evtRes = travelToScene(save, 'felsobejgli_office', 0.05);
+    expect(evtRes.toast).toBeDefined();
+    expect(evtRes.sound).toBe('funny');
+
+    let teSave = startHeroRun(createInitialSave('en'), 'true_ending');
+    const stairs = getHeroById('true_ending').scenes.panel_staircase!;
+    const matches = stairs.hotspots.find((h) => h.id === 'te_matches_spot')!;
+    const lantern = stairs.hotspots.find((h) => h.id === 'te_lantern_spot')!;
+    teSave = performHotspotAction(teSave, matches, 'PICKUP', null).save;
+    teSave = performCombine(teSave, 'candles', 'sparkler_matches').save;
+    expect(teSave.activeRun!.inventory).toContain('lit_candles');
+    teSave = performHotspotAction(teSave, lantern, 'USE', 'lit_candles').save;
+    expect(teSave.activeRun!.flags).toContain('te_lights_on');
+  });
 });

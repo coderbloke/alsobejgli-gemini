@@ -207,3 +207,184 @@ export const getKarmaBadge = (
 };
 
 export const STARTER_HERO_IDS: HeroId[] = ['manager', 'cat', 'student', 'retail'];
+
+export const VERB_FALLBACK_LINES: Record<'PUSH' | 'PULL' | 'OPEN' | 'CLOSE' | 'GIVE' | 'TALK_PROP', LocalizedSpiceText> = {
+  PUSH: {
+    hu: {
+      cute: 'Finoman megtoltad, de inkább maradjon a helyén!',
+      sarcastic: 'Megtoltad. Semmi sem mozdult, kivéve a derekad.',
+      savage: 'Bravó, fizikai zseni! Pont így kezdődik a karácsonyi sérv.',
+    },
+    en: {
+      cute: 'You gave it a gentle nudge — looks cozy right where it is!',
+      sarcastic: 'You pushed it. Nothing moved except your lower back.',
+      savage: 'Bold strategy. Still firmly attached to Central European stubbornness.',
+    },
+  },
+  PULL: {
+    hu: {
+      cute: 'Egy kicsit meghúztad — jó stabilan áll!',
+      sarcastic: 'Meghúztad, mint a határidőt dec 23-án. Nulla eredmény.',
+      savage: 'Ha ennyire húzod, elszakad, akár a nagynéni türelme.',
+    },
+    en: {
+      cute: 'A friendly tug — nicely secured!',
+      sarcastic: 'You pulled it like a Dec 23 deadline. Zero movement.',
+      savage: 'Pull any harder and you will unlock a surprise plumbing emergency.',
+    },
+  },
+  OPEN: {
+    hu: {
+      cute: 'Ez most nincs kinyitva, de milyen jó kis meglepetés lenne!',
+      sarcastic: 'Nem nyílik ki. Próbáld meg csillogó mosollyal vagy egy fűrésszel.',
+      savage: 'Ez nem ajándékdoboz, ember — hagyd békén, mielőtt harap!',
+    },
+    en: {
+      cute: 'That doesn’t open — good thing we checked!',
+      sarcastic: 'No hinge, no latch, no mercy. Not every prop is an Advent calendar.',
+      savage: 'Unless it secretly hides fondant candy, stop trying to pry it open.',
+    },
+  },
+  CLOSE: {
+    hu: {
+      cute: 'Már szépen zárva van — jó meleg marad bent!',
+      sarcastic: 'Becsuknád? Akár a munkahelyi e-mail fiókot dec 24-én!',
+      savage: 'Becsukni nem lehet, sajnos a családi drámával ellentétben ez nem tab.',
+    },
+    en: {
+      cute: 'Already tucked nicely shut!',
+      sarcastic: 'Can’t close it — unlike your work laptop, which you definitely should.',
+      savage: 'Doesn’t close. Neither does your aunt’s 40-minute soup monologue.',
+    },
+  },
+  GIVE: {
+    hu: {
+      cute: 'Kedves ötlet, de most nincs nálad megfelelő ajándék hozzá.',
+      sarcastic: 'Válassz előbb egy tárgyat a zsebedből — üres kézzel csak ölelni lehet!',
+      savage: 'A "jó szándék" szép ajándék, de a tárgy-kombinálás hatékonyabb.',
+    },
+    en: {
+      cute: 'Sweet thought! Pick an item from your pockets first to share it.',
+      sarcastic: 'Select an item from your inventory first — "vibes" aren’t accepted currency.',
+      savage: 'Giving empty air only works if you’re wrapping szaloncukor wrappers.',
+    },
+  },
+  TALK_PROP: {
+    hu: {
+      cute: 'Halkan köszöntél neki — szép tőled!',
+      sarcastic: 'Elbeszélgettél vele. Meglepő módon jobb hallgatóság, mint a főnököd.',
+      savage: 'Gratulálunk, hivatalosan is társalogsz a bútorral. Kérsz egy teát?',
+    },
+    en: {
+      cute: 'You wished it a warm Merry Christmas — how sweet!',
+      sarcastic: 'Surprisingly, it’s a much better listener than the office Secret Santa.',
+      savage: 'Level up: talking to furniture! Next stage is debating the bathtub carp.',
+    },
+  },
+};
+
+export interface SeasonalMiniEvent {
+  id: string;
+  text: LocalizedSpiceText;
+  delta: { sanity?: number; harmony?: number; spirit?: number; karma?: number; chaos?: number; budget?: number };
+}
+
+export const SEASONAL_MINI_EVENTS: SeasonalMiniEvent[] = [
+  {
+    id: 'evt_empty_wrapper',
+    text: {
+      hu: {
+        cute: 'Valaki csendben otthagyott egy üres szaloncukor-papírt — nevetve tovább sétáltál!',
+        sarcastic: 'Helyszíni hír: az éjszaka valaki művészien kicsomagolta az összes marcipánosat.',
+        savage: 'Bűntett a főtéren: 14 gyönyörűen visszacsavart, 100%-ban üres szaloncukor-papír!',
+      },
+      en: {
+        cute: 'Spotted a sneaky empty szaloncukor wrapper — you chuckled and moved on!',
+        sarcastic: 'Mini-crisis: someone artfully left an empty fondant wrapper on the tree.',
+        savage: 'Holiday felony: 100% shiny foil, 0% actual candy inside. Classic.',
+      },
+    },
+    delta: { sanity: -3, chaos: 8, spirit: 4 },
+  },
+  {
+    id: 'evt_home_alone',
+    text: {
+      hu: {
+        cute: 'Egy nyitott ablakból felhangzott a Reszkessetek, betörők! vidám zenéje!',
+        sarcastic: 'A szomszéd ablakon át elcsíptél 6 másodpercet a Reszkessetek, betörők!-ből (+nosztalgia).',
+        savage: 'Áthaladtál a városon — mind a 4 TV-ből pontosan ugyanaz a Kevin-jelenet üvöltött.',
+      },
+      en: {
+        cute: 'Cheerful Home Alone music drifted out of a warm glowing window!',
+        sarcastic: 'Caught 6 seconds of Home Alone through a neighbor’s curtain (+nostalgia).',
+        savage: 'Every living room in town just synced up on the paint-can scene.',
+      },
+    },
+    delta: { spirit: 6, sanity: 4 },
+  },
+  {
+    id: 'evt_cocoa_angel',
+    text: {
+      hu: {
+        cute: 'Egy mosolygó szomszéd egy kis fahéjas keksszel kínált út közben!',
+        sarcastic: 'Váratlan csoda: egy rokon NEM kérdezett semmit, csak egy mézeskalácsot nyomott a kezedbe!',
+        savage: 'Történelmi glitch a mátrixban: ingyen mézeskalács, zéró kéretlen élet-tanács.',
+      },
+      en: {
+        cute: 'A smiling neighbor handed you a warm cinnamon cookie along the way!',
+        sarcastic: 'Shocking anomaly: a neighbor gave you gingerbread with zero advice attached!',
+        savage: 'Simulation glitch detected: free pastry, zero guilt-tripping.',
+      },
+    },
+    delta: { harmony: 5, spirit: 5, karma: 3 },
+  },
+  {
+    id: 'evt_slush_boot',
+    text: {
+      hu: {
+        cute: 'Hoppá, egy kis latyak fröccsent a csizmádra — gyorsan megszárad!',
+        sarcastic: 'Beleléptél a tócsa-álcázott hóba. Üdvözöljük a vizes zokni klubban!',
+        savage: 'Káosz-esemény: fél lábad most hivatalosan is a Balaton téli kihelyezett tagozata.',
+      },
+      en: {
+        cute: 'Oops, a playful splash of slush kissed your boot — nothing a radiator can’t dry!',
+        sarcastic: 'Stepped right into disguised slush. Welcome to the damp-sock club!',
+        savage: 'Critical puddle hit! One sock is now legally a freshwater swamp.',
+      },
+    },
+    delta: { sanity: -4, chaos: 10 },
+  },
+  {
+    id: 'evt_group_chat',
+    text: {
+      hu: {
+        cute: 'Megjött egy aranyos csillagos gif a családi csoportba!',
+        sarcastic: '47 új üzenet a "Karácsony 2026!!!" csoportban. Mindegyik arról szól, ki hoz szalvétát.',
+        savage: 'A családi csoportchat felrobbant: 3 unokanővér csillogó rózsás gifekkel bombáz.',
+      },
+      en: {
+        cute: 'A sweet glittering snowflake GIF landed in the family group chat!',
+        sarcastic: '47 unread texts in "Christmas 2026!!!" arguing about paper napkins.',
+        savage: 'Family group chat detonated: incoming volley of sparkling rose GIFs.',
+      },
+    },
+    delta: { sanity: -3, chaos: 7, harmony: 2 },
+  },
+  {
+    id: 'evt_snow_sparkle',
+    text: {
+      hu: {
+        cute: 'Gyönyörű friss hópelyhek táncoltak a lámpafényben!',
+        sarcastic: 'Három percig tényleg úgy nézett ki a város, mint egy drága képeslap.',
+        savage: 'Két perc tiszta képeslap-romantika, mielőtt a hókotró elalszik.',
+      },
+      en: {
+        cute: 'Fresh snowflakes twirled gently beneath the amber streetlamps!',
+        sarcastic: 'For three golden minutes, town actually looked like a postcard.',
+        savage: 'Peak magic right before someone remembers shoveling exists.',
+      },
+    },
+    delta: { spirit: 7, karma: 2 },
+  },
+];
+

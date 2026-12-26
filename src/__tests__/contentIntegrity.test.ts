@@ -84,6 +84,9 @@ describe('Content & Asset Integrity', () => {
         checkSpice(dlg.text, `${hero.id}.${dlg.id}.text`);
         for (const ch of dlg.choices) {
           checkSpice(ch.response, `${hero.id}.${dlg.id}.${ch.id}.response`);
+          if (ch.nextNodeId) {
+            expect(hero.dialogues[ch.nextNodeId], `Missing nextNodeId ${ch.nextNodeId} in ${hero.id}`).toBeTruthy();
+          }
           if (ch.triggerEndingId) {
             expect(hero.endings.some((e) => e.id === ch.triggerEndingId), `Missing ending ${ch.triggerEndingId}`).toBe(true);
           }

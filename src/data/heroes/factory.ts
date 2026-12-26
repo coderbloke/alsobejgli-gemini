@@ -60,6 +60,7 @@ export function buildHero(s: CompactHeroSpec): HeroDef {
   const fClue = `${s.id}_clue_done`;
   const fNpc = `${s.id}_npc_done`;
   const fTarget = `${s.id}_target_done`;
+  const fExtra = `${s.id}_extra_kind`;
   const baseName = s.names.role;
 
   return {
@@ -166,6 +167,30 @@ export function buildHero(s: CompactHeroSpec): HeroDef {
             interactDelta: { harmony: 10, spirit: 10, score: 170 },
             interactMessage: s.scene2.targetHotspot.msg,
           },
+          {
+            id: `${s.id}_extra_spot`, x: 82, y: 28, w: 12, h: 14,
+            icon: '🍪', label: txt('Titkos kekszes tál', 'Hidden Cookie Gesture'), defaultVerb: 'USE',
+            hiddenWhenFlag: fExtra,
+            look: sp(
+              'Olyan finom illat! Oszd meg valakivel csendben!',
+              'Egy jószívű apróság, amit senki sem kért — pont ezért ér a legtöbbet.',
+              'Rejtett jóság-bónusz: hagyj egy mézeskalácsot a szomszédnak!',
+              'Smells amazing — share one quietly with a neighbor!',
+              'An unasked-for tiny kindness — worth triple in December.',
+              'Secret karma boost: leave a gingerbread star for someone tired!'
+            ),
+            interactSetFlag: fExtra,
+            interactAchievementId: 'kind_soul',
+            interactDelta: { karma: 10, spirit: 10, harmony: 8, score: 140 },
+            interactMessage: sp(
+              'Csendben otthagytál egy szép mézeskalácsot — valaki ma este nagyon fog mosolyogni! (+10 karma)',
+              'Titkos jóság teljesítve! Egy fáradt szomszéd épp megtalálta és elolvadt. (+10 karma)',
+              'Gratulálunk, csendben javítottál a világ statisztikáin! (+10 karma)',
+              'You quietly left a star cookie — someone’s evening just got warmer! (+10 karma)',
+              'Stealth kindness achieved! A tired neighbor just smiled. (+10 karma)',
+              'Secretly boosted humanity’s Q4 morale by 12%! (+10 karma)'
+            ),
+          },
         ],
       },
       [s.scene3.id]: {
@@ -190,11 +215,56 @@ export function buildHero(s: CompactHeroSpec): HeroDef {
         choices: [
           {
             id: `${s.id}_ck`, label: s.scene2.choiceKindLabel, isKindness: true, setFlag: fNpc,
+            nextNodeId: `${s.id}_dlg_npc_2`,
             delta: { karma: 14, harmony: 12, spirit: 10, score: 200 }, response: s.scene2.choiceKindResp,
           },
           {
             id: `${s.id}_cs`, label: s.scene2.choiceSarcLabel, setFlag: fNpc,
+            nextNodeId: `${s.id}_dlg_npc_2`,
             delta: { sanity: 10, chaos: 12, score: 140 }, response: s.scene2.choiceSarcResp,
+          },
+          {
+            id: `${s.id}_cclue`,
+            requiresClueId: s.scene1.clueHotspot.clueId,
+            isKindness: true,
+            setFlag: fNpc,
+            nextNodeId: `${s.id}_dlg_npc_2`,
+            label: txt('📌 Emítsd meg a Titkok Tábláján talált nyomot!', '📌 Mention the Secrets Board clue!'),
+            delta: { karma: 16, harmony: 16, spirit: 14, score: 280 },
+            response: sp(
+              'Elképedve mosolyog: „HONNAN tudtad ezt?! Micsoda figyelmes ember vagy!”',
+              'Tágra nyílt szemek: „Te… te összeadtad a piros fonalakat! Tiszteletem!”',
+              'Lebukás 4K-ban — de csupa szeretetből. (+280 pont!)',
+              'Jaw drops into a warm grin: "HOW did you notice that?! You’re incredible!"',
+              'Wide eyes: "Wait… you actually connected the red strings! Respect!"',
+              'Caught wholesomely in 4K — maximum neighborhood cred! (+280 pts)'
+            ),
+          },
+        ],
+      },
+      [`${s.id}_dlg_npc_2`]: {
+        id: `${s.id}_dlg_npc_2`, speaker: s.scene2.npcId, portrait: s.scene2.npcId,
+        speakerName: s.scene2.npcName,
+        text: sp(
+          'Egyébként... jólesik ilyenkor egy kicsit lelassítani és csak nevetni együtt, ugye?',
+          'Őszintén? Akármennyit káromkodunk a sorban és a konyhában, valamiért mégis hiányozna ez az őrület.',
+          'Tudod mit? Nem is az ajándékok, meg a díszek — az ilyen kétperces nevetések miatt éri meg az egész december.',
+          'You know… it really feels good to slow down and just laugh together like this, doesn’t it?',
+          'Honestly? As chaotic as the queues and kitchens get, I’d weirdly miss all of this nonsense.',
+          'Between you and me: forget the fancy ribbons — two-minute laughs like this are the whole point of December.'
+        ),
+        choices: [
+          {
+            id: `${s.id}_n2_warm`, isKindness: true,
+            label: txt('„Teljesen igazad van — boldog ünnepeket!”', '"You’re completely right — happy holidays!"'),
+            delta: { karma: 8, harmony: 8, spirit: 12, score: 120 },
+            response: sp('Meleg mosoly! Már megérte idejönni!', 'Váratlanul őszinte pillanat — 10/10.', 'Szív-feltöltés 100%.', 'Warm smile! Worth every second!', 'Unexpectedly sincere moment — 10/10.', 'Heart meter topped off!'),
+          },
+          {
+            id: `${s.id}_n2_joke`,
+            label: txt('„Persze… csak maradjon elég bejgli!”', '"Sure… as long as there’s enough bejgli left!"'),
+            delta: { sanity: 8, spirit: 6, score: 100 },
+            response: sp('Hangos kacagás! Mentünk is egy szeletért!', 'Prioritások rendben!', 'Igazi ünnepi bölcsesség.', 'Big laugh! Saving you a corner slice!', 'Solid priorities!', 'True holiday wisdom.'),
           },
         ],
       },
@@ -207,6 +277,11 @@ export function buildHero(s: CompactHeroSpec): HeroDef {
             id: `${s.id}_fin_h`, label: s.scene3.finaleBtn,
             triggerEndingId: `${s.id}_heart`, delta: { karma: 10 },
             response: sp('Boldog karácsonyt!', 'Szép volt!', 'Túlélve!', 'Merry Christmas!', 'Nicely done!', 'Survived!'),
+          },
+          {
+            id: `${s.id}_fin_s`, label: txt('Csendes, békés túlélés (Befejezés)', 'Quietly survived (Finish)'),
+            triggerEndingId: `${s.id}_survived`, delta: { karma: 4, sanity: 5 },
+            response: sp('Minden rendben ment!', 'Egy darabban kiértél!', 'Túlélve!', 'Everything turned out nicely!', 'Made it out in one piece!', 'Survived!'),
           },
           {
             id: `${s.id}_fin_c`, label: txt('Káosz-zárás viccből!', 'Chaos ending for fun!'),
@@ -223,6 +298,21 @@ export function buildHero(s: CompactHeroSpec): HeroDef {
         title: s.endingHeartTitle, summary: s.endingHeartSummary, epilogue: s.endingHeartEpilogue,
         bejgliNote: s.endingBejgliNote, unlockHeroIds: s.unlockHeroIds,
         bonusScore: 600, karmaDelta: 14, achievementId: 'first_hero',
+      },
+      {
+        id: `${s.id}_survived`, kind: 'survived',
+        title: txt('Békésen Túlélve', 'Peacefully Survived'),
+        summary: sp(
+          'Minden apró teendő szépen a helyére került, és idén egy csepp kapkodás nélkül élvezhetted az estét!',
+          'Nem lett tökéletes a Pinterest-fotó, de egyben maradt a józan eszed — és maradt süti januárra is.',
+          'Zéró nagyobb baleset, egyetlen elveszett zokni, 100%-os győzelem.'
+        , 'Every little task fell right into place and you enjoyed a warm, cozy evening!',
+          'Maybe not Pinterest-perfect, yet your sanity survived intact — with leftovers for January.',
+          'Zero major disasters, one missing sock, total victory.'
+        ),
+        epilogue: sp('Új karakterek nyíltak meg a szomszédságban!', 'Nézz rá a Titkok Táblájára!', 'További hősök várnak!', 'New neighborhood stories await!', 'Check your Secrets Board!', 'More heroes unlocked!'),
+        bejgliNote: s.endingBejgliNote, unlockHeroIds: s.unlockHeroIds,
+        bonusScore: 460, karmaDelta: 6, achievementId: 'first_hero',
       },
       {
         id: `${s.id}_chaos`, kind: 'disaster',
