@@ -1,7 +1,8 @@
 import { X } from 'lucide-react';
 import type { GameSettings } from '../types/game';
+import { HERO_MAP } from '../data/heroes';
 import { CORKBOARD_CLUES } from '../data/world';
-import { UI_COPY } from '../data/localization';
+import { getHeroName, UI_COPY } from '../data/localization';
 
 interface CorkboardModalProps {
   discoveredClues: string[];
@@ -80,9 +81,13 @@ export function CorkboardModal({ discoveredClues, settings, onClose }: Corkboard
                     : 'bg-[#7d522c]/80 border-[#4f3018] text-[#ecd8ba] opacity-75'
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] font-extrabold uppercase mb-1">
-                  <span>{c.fromHero} → {c.toHero}</span>
-                  <span>{found ? '📌' : '🔒'}</span>
+                <div className="flex items-center justify-between gap-1 text-[10px] font-extrabold uppercase mb-1">
+                  <span className="truncate">
+                    {HERO_MAP[c.fromHero] ? getHeroName(HERO_MAP[c.fromHero].names, settings.namingStyle, lang) : c.fromHero}
+                    {' → '}
+                    {HERO_MAP[c.toHero] ? getHeroName(HERO_MAP[c.toHero].names, settings.namingStyle, lang) : c.toHero}
+                  </span>
+                  <span className="shrink-0">{found ? '📌' : '🔒'}</span>
                 </div>
                 <div className="font-storybook font-extrabold text-sm">
                   {found ? c.title[lang] : '???'}

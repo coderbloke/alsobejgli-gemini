@@ -747,7 +747,7 @@ export const GROUP_1_HEROES: HeroDef[] = [
         exits: ['felsobejgli_market', 'countryside_street'],
         hotspots: [
           {
-            id: 'stu_board', x: 64, y: 26, w: 22, h: 16, icon: '🚆', label: txt('Késésjelző tábla', 'Delay Board'),
+            id: 'stu_board', x: 56, y: 38, w: 22, h: 16, icon: '🚆', label: txt('Késésjelző tábla', 'Delay Board'),
             defaultVerb: 'LOOK',
             look: sp('A vonat egy kicsit késik, de legalább biztonságban odaér!', '+145 perc. De van wifi? Nincs. Van humor? Rengeteg!', 'A piros szám minden percben nő, akár a főbérlő igényei.', 'Slightly delayed — plenty of time for sandwich bonding!', '+145 minutes. No Wi-Fi, infinite character building.', 'The number rises faster than chimney-cake prices.'),
             interactSetFlag: 'stu_stamp_done', interactUnlockClueId: 'clue_mav_stamp', interactUnlockHeroId: 'single',
@@ -756,14 +756,14 @@ export const GROUP_1_HEROES: HeroDef[] = [
             interactMessage: sp('Megszerezted a kalauz szerencse-pecsétjét! Feloldva: Az Egyedülálló Hős!', 'Hivatalos késésigazolás eltéve — minden kíváncsi nagynéni ellen véd!', 'MÁV legenda plecsni megszerezve! Egyedülálló Hős feloldva!', 'Lucky delay stamp acquired! Single Hero unlocked!', 'Official slip deflects all awkward aunt questions!', 'MÁV Veteran unlocked! Single Hero unlocked!'),
           },
           {
-            id: 'stu_sandwich', x: 48, y: 60, w: 12, h: 12, icon: '🥪', label: txt('Szendvics', 'Salami Sandwich'),
+            id: 'stu_sandwich', x: 48, y: 70, w: 12, h: 12, icon: '🥪', label: txt('Szendvics', 'Salami Sandwich'),
             defaultVerb: 'PICKUP', pickupItemId: 'sandwich', pickupOnce: true, hiddenWhenFlag: 'got_stu_sand',
             look: sp('Finom alufóliás uzsonna!', 'Két harapás, és máris a gyerekkorodban vagy.', 'Törvényes önvédelem a +145 perc ellen.', 'Classic foil-wrapped travel fuel!', 'Two bites straight back to childhood.', 'Standard-issue train survival ration.'),
             pickupMessage: sp('Elraktad a szendvicset!', 'Szendvics zsebben — csörög a fólia!', 'Megszerezve! Illata már 3 kocsival előrébb jár.', 'Sandwich pocketed!', 'Foil crinkle echoes proudly.', 'Acquired. Three carriages can already smell it.'),
             interactSetFlag: 'got_stu_sand',
           },
           {
-            id: 'stu_bag_mix', x: 64, y: 10, w: 14, h: 12, icon: '🎧', label: txt('Csomagtartó táska', 'Luggage Rack'),
+            id: 'stu_bag_mix', x: 82, y: 34, w: 14, h: 12, icon: '🎧', label: txt('Csomagtartó táska', 'Luggage Rack'),
             defaultVerb: 'PICKUP', pickupItemId: 'mixtape', pickupOnce: true, hiddenWhenFlag: 'got_stu_mix',
             look: sp('A táskádban lapul a legjobb téli mixtape!', 'Biztonságba helyezett kazetta a téli unalom ellen.', 'Még a szomszéd bácsi fülét is megóvja a popslágerektől.', 'Your cozy winter mixtape sits right up top!', 'Emergency anti-boredom audio weapon.', 'Guaranteed refuge from repetitive mall jingles.'),
             pickupMessage: sp('Mixtape elővéve! Tini feloldva a táblán!', 'Piros fonál rögzítve! A Tini imádni fogja!', 'Mixtape megszerezve! Feloldva: Tini!', 'Mixtape grabbed! Teen hero clue pinned & unlocked!', 'Red string added! Teen unlocked!', 'Teen unlocked! Vibes restored.'),
@@ -771,7 +771,7 @@ export const GROUP_1_HEROES: HeroDef[] = [
             interactDelta: { spirit: 14, score: 180 },
           },
           {
-            id: 'stu_heater', x: 11, y: 34, w: 12, h: 20, icon: '🔥', label: txt('48°C Fűtés', '48°C Heater'),
+            id: 'stu_heater', x: 18, y: 48, w: 12, h: 20, icon: '🔥', label: txt('48°C Fűtés', '48°C Heater'),
             defaultVerb: 'USE',
             look: sp('Kellemesen meleg a vonat!', 'Egy kis trópusi nyaralás decemberben.', 'Elég meleg ahhoz, hogy lángost süss rajta.', 'Toasty warm compartment!', 'Complimentary tropical sauna in December.', 'Hot enough to bake a whole tray of pogácsa.'),
             interactDelta: { sanity: -6, spirit: 6, chaos: 12 },

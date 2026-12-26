@@ -4,9 +4,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   panel_living: {
     id: 'panel_living',
     region: 'alsobejgli',
-    mapX: 22,
-    mapY: 56,
-    name: { hu: 'Panellakás nappali', en: 'Panel Apartment Living Room' },
+    mapX: 16,
+    mapY: 64,
+    name: { hu: 'Panellakás nappali', en: 'Panel Living Room' },
     shortDesc: {
       hu: {
         cute: 'Meleg fények, kicsit ferde fenyőfa és egy fürdőszobában pancsoló ponty.',
@@ -24,9 +24,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   panel_staircase: {
     id: 'panel_staircase',
     region: 'alsobejgli',
-    mapX: 28,
-    mapY: 42,
-    name: { hu: 'Lépcsőház & Lift', en: 'Panel Staircase & Elevator' },
+    mapX: 24,
+    mapY: 46,
+    name: { hu: 'Lépcsőház & Lift', en: 'Panel Staircase' },
     shortDesc: {
       hu: {
         cute: 'Kedves szomszédok, muskátli és a régi lift csilingelése.',
@@ -44,9 +44,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   alsobejgli_square: {
     id: 'alsobejgli_square',
     region: 'alsobejgli',
-    mapX: 16,
-    mapY: 32,
-    name: { hu: 'Alsóbejgli főtér', en: 'Alsóbejgli Town Square' },
+    mapX: 18,
+    mapY: 28,
+    name: { hu: 'Alsóbejgli főtér', en: 'Alsóbejgli Square' },
     shortDesc: {
       hu: {
         cute: 'Fenyővásár, posta, kis templom és ünnepi fények a hóban.',
@@ -64,9 +64,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   felsobejgli_mall: {
     id: 'felsobejgli_mall',
     region: 'felsobejgli',
-    mapX: 72,
-    mapY: 34,
-    name: { hu: 'Felsőbejgli Pláza', en: 'Felsőbejgli Luxe Mall' },
+    mapX: 78,
+    mapY: 28,
+    name: { hu: 'Felsőbejgli Pláza', en: 'Felsőbejgli Mall' },
     shortDesc: {
       hu: {
         cute: 'Csillogó arany fenyő, csomagolópult és sok vidám vásárló.',
@@ -84,9 +84,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   felsobejgli_office: {
     id: 'felsobejgli_office',
     region: 'felsobejgli',
-    mapX: 82,
-    mapY: 50,
-    name: { hu: 'Irodaház (Céges buli)', en: 'Felsőbejgli Office Party' },
+    mapX: 83,
+    mapY: 46,
+    name: { hu: 'Irodaház (Buli)', en: 'Office Party' },
     shortDesc: {
       hu: {
         cute: 'Karácsonyi pulóverek, pogácsa és titkos Mikulás-ajándékok.',
@@ -104,9 +104,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   felsobejgli_market: {
     id: 'felsobejgli_market',
     region: 'felsobejgli',
-    mapX: 66,
-    mapY: 56,
-    name: { hu: 'Felsőbejgli Vásár', en: 'Felsőbejgli Fancy Market' },
+    mapX: 78,
+    mapY: 64,
+    name: { hu: 'Felsőbejgli Vásár', en: 'Fancy Market' },
     shortDesc: {
       hu: {
         cute: 'Illatos kürtőskalács, meleg italok és sárga villamos.',
@@ -124,9 +124,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   mav_travel: {
     id: 'mav_travel',
     region: 'mav',
-    mapX: 46,
-    mapY: 52,
-    name: { hu: 'MÁV Vonat & Hóvihar', en: 'MÁV Train & Snowy Highway' },
+    mapX: 50,
+    mapY: 46,
+    name: { hu: 'MÁV Vonat', en: 'MÁV Train' },
     shortDesc: {
       hu: {
         cute: 'Havazó táj, termosz tea és szalámis szendvics a fülkében.',
@@ -144,9 +144,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   countryside_kitchen: {
     id: 'countryside_kitchen',
     region: 'countryside',
-    mapX: 42,
-    mapY: 78,
-    name: { hu: 'Nagymama konyhája', en: 'Village Grandma Kitchen' },
+    mapX: 30,
+    mapY: 82,
+    name: { hu: 'Nagymama konyhája', en: 'Grandma Kitchen' },
     shortDesc: {
       hu: {
         cute: 'Friss kalács, sparhelt meleg és buborékoló halászlé.',
@@ -164,9 +164,9 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
   countryside_street: {
     id: 'countryside_street',
     region: 'countryside',
-    mapX: 60,
-    mapY: 80,
-    name: { hu: 'Falusi utca (Szilveszter)', en: 'Village Street (NYE Finale)' },
+    mapX: 68,
+    mapY: 82,
+    name: { hu: 'Falusi utca (Szilveszter)', en: 'Village Street (NYE)' },
     shortDesc: {
       hu: {
         cute: 'Tűzijáték, lencsefőzelék, virsli és éjféli ölelések.',
@@ -186,7 +186,7 @@ export const WORLD_LOCATIONS: Record<SceneId, WorldLocationDef> = {
     region: 'celestial',
     mapX: 50,
     mapY: 16,
-    name: { hu: 'Égi Ajándék Logisztika', en: 'Celestial Gift Logistics' },
+    name: { hu: 'Égi Ajándék Logisztika', en: 'Celestial HQ' },
     shortDesc: {
       hu: {
         cute: 'Puha felhőiroda, arany abakusz és végtelen kívánságlista.',

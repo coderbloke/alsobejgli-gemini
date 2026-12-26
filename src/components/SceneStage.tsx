@@ -154,6 +154,7 @@ export function SceneStage({
         onClick={() => setCoinTarget(null)}
       >
         <img
+          key={scene.sceneId}
           src={SCENE_ASSETS[scene.sceneId]}
           alt={scene.dateLabel[lang]}
           className="absolute inset-0 w-full h-full object-cover"
@@ -167,8 +168,8 @@ export function SceneStage({
         />
 
         {/* Top Scene Badge */}
-        <div className="absolute top-2.5 left-2.5 flex items-center gap-2 bg-[#1c1410]/82 border border-[#f2b14f]/45 backdrop-blur-sm rounded-xl px-3 py-1.5 text-xs font-extrabold text-[#ffe7ad] shadow-lg">
-          <span>{scene.dateLabel[lang]}</span>
+        <div className="absolute top-2 left-2 z-10 flex items-center gap-2 bg-[#1c1410]/85 border border-[#f2b14f]/45 backdrop-blur-sm rounded-xl px-2.5 py-1 text-[10px] sm:text-xs font-extrabold text-[#ffe7ad] shadow-lg max-w-[92%] truncate">
+          <span className="truncate">{scene.dateLabel[lang]}</span>
           <span className="hidden sm:inline text-[#e8d5b3] font-semibold">· {scene.ambientText[lang]}</span>
         </div>
 
@@ -185,6 +186,8 @@ export function SceneStage({
             run.flags &&
             h.shortcutSetFlag &&
             !run.flags.includes(h.shortcutSetFlag);
+          const safeX = Math.max(14, Math.min(86, h.x));
+          const safeY = Math.max(24, Math.min(84, h.y));
           return (
             <button
               key={h.id}
@@ -209,11 +212,11 @@ export function SceneStage({
               onMouseEnter={() => setHoveredLabel(h.label[lang])}
               onMouseLeave={() => setHoveredLabel(null)}
               style={{
-                left: `${h.x}%`,
-                top: `${h.y}%`,
+                left: `${safeX}%`,
+                top: `${safeY}%`,
                 transform: 'translate(-50%, -50%)',
               }}
-              className={`absolute group flex flex-col items-center justify-center rounded-2xl px-2.5 py-1.5 transition-all duration-200 cursor-pointer border-2 ${
+              className={`absolute group flex flex-col items-center justify-center rounded-xl sm:rounded-2xl px-1.5 sm:px-2.5 py-1 sm:py-1.5 transition-all duration-200 cursor-pointer border-2 ${
                 highlightHotspots
                   ? 'hotspot-pulse bg-[#241913]/82 border-[#ffd859]/85 hover:scale-110'
                   : 'bg-[#241913]/55 border-[#f2b14f]/35 hover:bg-[#241913]/88 hover:border-[#ffd859]'
@@ -223,13 +226,16 @@ export function SceneStage({
                 <img
                   src={PORTRAIT_ASSETS[h.portrait]}
                   alt={h.label[lang]}
-                  className="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-[#ffd859] shadow"
+                  className="w-7 h-7 sm:w-10 sm:h-10 rounded-full object-cover border-2 border-[#ffd859] shadow"
                   draggable={false}
                 />
               ) : (
-                <span className="text-xl sm:text-2xl leading-none drop-shadow">{h.icon}</span>
+                <span className="text-lg sm:text-2xl leading-none drop-shadow">{h.icon}</span>
               )}
-              <span className="mt-0.5 text-[10px] sm:text-xs font-extrabold text-[#fff4d4] whitespace-nowrap drop-shadow max-w-[125px] truncate">
+              <span className="hidden sm:inline mt-0.5 text-[11px] font-extrabold text-[#fff4d4] whitespace-nowrap drop-shadow max-w-[165px] truncate">
+                {h.label[lang]}
+              </span>
+              <span className="sm:hidden mt-0.5 text-[9px] font-extrabold text-[#fff4d4] whitespace-nowrap drop-shadow max-w-[78px] truncate">
                 {h.label[lang]}
               </span>
               {isShortCutReady && h.shortcutClueId && (

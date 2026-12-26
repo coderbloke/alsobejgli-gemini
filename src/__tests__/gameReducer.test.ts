@@ -127,4 +127,28 @@ describe('Game Reducer Engine', () => {
     teSave = performHotspotAction(teSave, lantern, 'USE', 'lit_candles').save;
     expect(teSave.activeRun!.flags).toContain('te_lights_on');
   });
+
+  it('unlocks clue on first LOOK (Smart Tap) and prevents repeat karma/score farming', () => {
+    let save = createInitialSave('en');
+    save = startHeroRun(save, 'manager');
+    const office = getHeroById('manager').scenes.felsobejgli_office!;
+    const receipt = office.hotspots.find((h) => h.id === 'mgr_receipt')!;
+
+    const firstLook = performHotspotAction(save, receipt, 'LOOK', null);
+    expect(firstLook.save.activeRun!.flags).toContain('mgr_saw_receipt');
+    expect(firstLook.save.corkboardClues).toContain('clue_receipt_secret');
+    expect(firstLook.save.unlockedHeroes).toContain('boss');
+    const karmaAfterFirst = firstLook.save.activeRun!.karma;
+    expect(karmaAfterFirst).toBe(8);
+
+    const repeatLook = performHotspotAction(firstLook.save, receipt, 'LOOK', null);
+    expect(repeatLook.save.activeRun!.karma).toBe(karmaAfterFirst);
+
+    const repeatUse = performHotspotAction(firstLook.save, receipt, 'USE', null);
+    expect(repeatUse.save.activeRun!.karma).toBe(karmaAfterFirst);
+
+    const pushRepeat = performHotspotAction(firstLook.save, receipt, 'PUSH', null);
+    expect(pushRepeat.sound).toBe('funny');
+    expect(pushRepeat.save.activeRun!.karma).toBe(karmaAfterFirst);
+  });
 });

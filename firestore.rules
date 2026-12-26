@@ -5,7 +5,7 @@ rules_version = '2';
 //     ownerId: string (required, immutable, == request.auth.uid, size 1..128)
 //     unlockedHeroes: list of valid PlayableHeroId strings (required, size <= 16)
 //     completedHeroes: list of valid PlayableHeroId strings (required, size <= 16)
-//     heroEndings: map keyed by valid HeroId strings (required, size <= 17)
+//     heroEndings: map keyed by valid HeroId strings with string values size 1..64 (required, size <= 17)
 //     corkboardClues: list of valid Corkboard clue ID strings (required, size <= 16)
 //     achievements: list of valid Achievement ID strings (required, size <= 10)
 //     totalScore: int (required, 0..100000)
@@ -14,7 +14,7 @@ rules_version = '2';
 //     karma: int (required, -100..100)
 //     settingsJson: string (required, size <= 4000)
 //     activeRunJson: string (required, size <= 24000)
-//     updatedAt: string (required, ISO-8601 UTC, size 1..64)
+//     updatedAt: string (required, valid calendar ISO-8601 UTC timestamp)
 //
 //   Collection leaderboard (doc ID == Firebase Auth UID):
 //     ownerId: string (required, immutable, == request.auth.uid, size 1..128)
@@ -24,13 +24,13 @@ rules_version = '2';
 //     highestSanity: int (required, 0..100)
 //     biggestChaos: int (required, 0..10000)
 //     completedCount: int (required, 0..16)
-//     trueEndingUnlocked: bool (required)
+//     trueEndingUnlocked: bool (required; if true, completedCount must equal 16)
 //     karma: int (required, -100..100)
-//     badge: string (required, valid karma badge ID)
+//     badge: string (required, must match karma tier)
 //     favoriteHeroId: string (required, valid PlayableHeroId)
 //     spiceLevel: string (required, in ['cute', 'sarcastic', 'savage'])
 //     difficulty: string (required, in ['relaxed', 'normal', 'hard', 'hungarian'])
-//     updatedAt: string (required, ISO-8601 UTC, size 1..64)
+//     updatedAt: string (required, valid calendar ISO-8601 UTC timestamp)
 //
 // Access Matrix:
 //   /saves/{saveId}:
@@ -38,13 +38,13 @@ rules_version = '2';
 //     list: denied (clients only fetch their own document by UID)
 //     create: owner only, valid schema, ownerId == request.auth.uid
 //     update: owner only, valid schema, ownerId immutable
-//     delete: owner only
+//     delete: owner only (null-safe)
 //   /leaderboard/{entryId}:
-//     get: owner (null-safe) OR anyone if resource.data.isPublic == true
-//     list: anyone for documents matching resource.data.isPublic == true with limit <= 50
+//     get: owner (null-safe + ownerId match) OR anyone if resource.data.isPublic == true
+//     list: anyone for documents matching resource.data.isPublic == true with 1 <= limit <= 50
 //     create: owner only (request.auth.uid == entryId && request.resource.data.ownerId == request.auth.uid), valid schema
 //     update: owner only, valid schema, ownerId immutable
-//     delete: owner only
+//     delete: owner only (null-safe)
 
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -62,9 +62,9 @@ service cloud.firestore {
 
     function isIsoTimestamp(ts) {
       return ts is string
-        && ts.size() >= 1
-        && ts.size() <= 64
-        && ts.matches('^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}([.]\\d{1,3})?Z$');
+        && ts.size() >= 20
+        && ts.size() <= 32
+        && ts.matches('^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])T([01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d([.]\\d{1,3})?Z$');
     }
 
     function validPlayableHeroIds() {
@@ -99,6 +99,38 @@ service cloud.firestore {
       ];
     }
 
+    function isValidEndingEntry(m, k) {
+      return !(k in m) || (m[k] is string && m[k].size() >= 1 && m[k].size() <= 64);
+    }
+
+    function areAllEndingEntriesValid(m) {
+      return isValidEndingEntry(m, 'manager')
+        && isValidEndingEntry(m, 'parent')
+        && isValidEndingEntry(m, 'single')
+        && isValidEndingEntry(m, 'cat')
+        && isValidEndingEntry(m, 'angel')
+        && isValidEndingEntry(m, 'tree')
+        && isValidEndingEntry(m, 'grandma')
+        && isValidEndingEntry(m, 'teen')
+        && isValidEndingEntry(m, 'boss')
+        && isValidEndingEntry(m, 'student')
+        && isValidEndingEntry(m, 'ledneighbor')
+        && isValidEndingEntry(m, 'newlyweds')
+        && isValidEndingEntry(m, 'retail')
+        && isValidEndingEntry(m, 'grumpyuncle')
+        && isValidEndingEntry(m, 'palinkauncle')
+        && isValidEndingEntry(m, 'diydad')
+        && isValidEndingEntry(m, 'true_ending');
+    }
+
+    function isBadgeMatchingKarma(badge, karma) {
+      return (karma >= 45 && badge == 'saint_of_alsó')
+        || (karma >= 15 && karma < 45 && badge == 'cozy_elf')
+        || (karma <= -45 && badge == 'bejgli_grinch')
+        || (karma <= -15 && karma > -45 && badge == 'ironic_scrooge')
+        || (karma > -15 && karma < 15 && badge == 'holiday_survivor');
+    }
+
     function isValidCloudSave(data) {
       return data.keys().hasAll([
           'ownerId', 'unlockedHeroes', 'completedHeroes', 'heroEndings',
@@ -113,7 +145,7 @@ service cloud.firestore {
         && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128
         && data.unlockedHeroes is list && data.unlockedHeroes.size() <= 16 && data.unlockedHeroes.hasOnly(validPlayableHeroIds())
         && data.completedHeroes is list && data.completedHeroes.size() <= 16 && data.completedHeroes.hasOnly(validPlayableHeroIds())
-        && data.heroEndings is map && data.heroEndings.size() <= 17 && data.heroEndings.keys().hasOnly(validAllHeroIds())
+        && data.heroEndings is map && data.heroEndings.size() <= 17 && data.heroEndings.keys().hasOnly(validAllHeroIds()) && areAllEndingEntriesValid(data.heroEndings)
         && data.corkboardClues is list && data.corkboardClues.size() <= 16 && data.corkboardClues.hasOnly(validClueIds())
         && data.achievements is list && data.achievements.size() <= 10 && data.achievements.hasOnly(validAchievementIds())
         && data.totalScore is int && data.totalScore >= 0 && data.totalScore <= 100000
@@ -144,8 +176,9 @@ service cloud.firestore {
         && data.biggestChaos is int && data.biggestChaos >= 0 && data.biggestChaos <= 10000
         && data.completedCount is int && data.completedCount >= 0 && data.completedCount <= 16
         && data.trueEndingUnlocked is bool
+        && (!data.trueEndingUnlocked || data.completedCount == 16)
         && data.karma is int && data.karma >= -100 && data.karma <= 100
-        && data.badge is string && data.badge in ['saint_of_alsó', 'cozy_elf', 'bejgli_grinch', 'ironic_scrooge', 'holiday_survivor']
+        && data.badge is string && isBadgeMatchingKarma(data.badge, data.karma)
         && data.favoriteHeroId is string && data.favoriteHeroId in validPlayableHeroIds()
         && data.spiceLevel is string && data.spiceLevel in ['cute', 'sarcastic', 'savage']
         && data.difficulty is string && data.difficulty in ['relaxed', 'normal', 'hard', 'hungarian']
@@ -162,12 +195,16 @@ service cloud.firestore {
         && resource.data.ownerId == request.auth.uid
         && areImmutableFieldsUnchanged(['ownerId'])
         && isValidCloudSave(request.resource.data);
-      allow delete: if isOwner(saveId) && resource.data.ownerId == request.auth.uid;
+      allow delete: if isOwner(saveId) && resource != null && resource.data.ownerId == request.auth.uid;
     }
 
     match /leaderboard/{entryId} {
-      allow get: if isOwner(entryId) || (resource != null && resource.data.isPublic == true);
-      allow list: if resource.data.isPublic == true && request.query.limit != null && request.query.limit <= 50;
+      allow get: if (isOwner(entryId) && (resource == null || resource.data.ownerId == request.auth.uid))
+        || (resource != null && resource.data.isPublic == true);
+      allow list: if resource.data.isPublic == true
+        && request.query.limit != null
+        && request.query.limit >= 1
+        && request.query.limit <= 50;
       allow create: if isOwner(entryId)
         && request.resource.data.ownerId == request.auth.uid
         && isValidLeaderboardEntry(request.resource.data);
@@ -175,7 +212,7 @@ service cloud.firestore {
         && resource.data.ownerId == request.auth.uid
         && areImmutableFieldsUnchanged(['ownerId'])
         && isValidLeaderboardEntry(request.resource.data);
-      allow delete: if isOwner(entryId) && resource.data.ownerId == request.auth.uid;
+      allow delete: if isOwner(entryId) && resource != null && resource.data.ownerId == request.auth.uid;
     }
 
     match /{document=**} {

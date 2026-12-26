@@ -64,23 +64,46 @@ function truncateUtf8(str: string, maxBytes: number): string {
 export async function saveProgressToCloud(uid: string, save: SavePayload): Promise<void> {
   const path = `saves/${uid}`;
   try {
+    const validHeroes = new Set([
+      'manager', 'parent', 'single', 'cat', 'angel', 'tree', 'grandma', 'teen',
+      'boss', 'student', 'ledneighbor', 'newlyweds', 'retail', 'grumpyuncle',
+      'palinkauncle', 'diydad',
+    ]);
+    const validAllHeroes = new Set([...validHeroes, 'true_ending']);
+    const validClues = new Set([
+      'clue_receipt_secret', 'clue_spare_key', 'clue_saw_recipe', 'clue_cirmi_paw',
+      'clue_secret_jam', 'clue_breaker_code', 'clue_mav_stamp', 'clue_earbuds_mix',
+      'clue_two_clocks', 'clue_celestial_tag', 'clue_wool_mittens', 'clue_tram_charter',
+      'clue_bejgli_origin', 'clue_carp_peace', 'clue_fuse_hero', 'clue_angel_coffee',
+    ]);
+    const validAchievements = new Set([
+      'first_hero', 'carp_friend', 'mav_survivor', 'kind_soul', 'chaos_gremlin',
+      'bejgli_whisperer', 'tree_straight', 'four_starters', 'all_16', 'true_ending',
+    ]);
     const settingsJson = truncateUtf8(JSON.stringify(save.settings), 3900);
     const activeRunJson = save.activeRun ? truncateUtf8(JSON.stringify(save.activeRun), 23500) : '';
-    const unique = (list: string[], cap: number) => Array.from(new Set(list)).slice(0, cap);
+    const uniqueFilter = (list: string[], allow: Set<string>, cap: number) =>
+      Array.from(new Set(list.filter((id) => allow.has(id)))).slice(0, cap);
+    const cleanEndings: Record<string, string> = {};
+    for (const [k, v] of Object.entries(save.heroEndings || {})) {
+      if (validAllHeroes.has(k) && typeof v === 'string' && v.length >= 1) {
+        cleanEndings[k] = v.slice(0, 64);
+      }
+    }
     const payload = {
       ownerId: uid,
-      unlockedHeroes: unique(save.unlockedHeroes, 16),
-      completedHeroes: unique(save.completedHeroes, 16),
-      heroEndings: save.heroEndings,
-      corkboardClues: unique(save.corkboardClues, 16),
-      achievements: unique(save.achievements, 10),
+      unlockedHeroes: uniqueFilter(save.unlockedHeroes, validHeroes, 16),
+      completedHeroes: uniqueFilter(save.completedHeroes, validHeroes, 16),
+      heroEndings: cleanEndings,
+      corkboardClues: uniqueFilter(save.corkboardClues, validClues, 16),
+      achievements: uniqueFilter(save.achievements, validAchievements, 10),
       totalScore: Math.max(0, Math.min(100000, Math.round(save.totalScore))),
       bestSanity: Math.max(0, Math.min(100, Math.round(save.bestSanity))),
       biggestChaos: Math.max(0, Math.min(10000, Math.round(save.biggestChaos))),
       karma: Math.max(-100, Math.min(100, Math.round(save.karma))),
       settingsJson,
       activeRunJson,
-      updatedAt: new Date().toISOString().slice(0, 64),
+      updatedAt: new Date().toISOString().slice(0, 32),
     };
     await setDoc(doc(db, 'saves', uid), payload);
   } catch (err) {

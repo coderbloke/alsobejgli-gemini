@@ -43,32 +43,32 @@ export function TitleAndHeroSelect({
     <div className="min-h-screen w-full max-w-6xl mx-auto px-3 sm:px-6 py-5 flex flex-col gap-5">
       {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <button
             onClick={onToggleLang}
-            className="rounded-xl px-3 py-1.5 bg-[#3a281f] hover:bg-[#4e372a] border border-[#f2b14f]/45 text-xs font-extrabold text-[#ffe7ad] cursor-pointer"
+            className="rounded-xl px-2.5 sm:px-3 py-1.5 bg-[#3a281f] hover:bg-[#4e372a] border border-[#f2b14f]/45 text-xs font-extrabold text-[#ffe7ad] whitespace-nowrap cursor-pointer"
           >
             {lang === 'hu' ? '🇭🇺 HU / EN' : '🇬🇧 EN / HU'}
           </button>
           <button
             onClick={onOpenCorkboard}
-            className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 bg-[#5a2f2b] hover:bg-[#733c37] border border-[#f2b14f]/40 text-xs font-bold text-[#ffe9c2] cursor-pointer"
+            className="flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 bg-[#5a2f2b] hover:bg-[#733c37] border border-[#f2b14f]/40 text-xs font-bold text-[#ffe9c2] whitespace-nowrap cursor-pointer"
           >
-            <Pin className="w-3.5 h-3.5" />
+            <Pin className="w-3.5 h-3.5 shrink-0" />
             <span>{UI_COPY.corkboard[lang]} ({save.corkboardClues.length}/16)</span>
           </button>
           <button
             onClick={onOpenLeaderboard}
-            className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 bg-[#2d5a3c] hover:bg-[#3a734d] border border-[#ffd859]/40 text-xs font-bold text-[#fff4d4] cursor-pointer"
+            className="flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 bg-[#2d5a3c] hover:bg-[#3a734d] border border-[#ffd859]/40 text-xs font-bold text-[#fff4d4] whitespace-nowrap cursor-pointer"
           >
-            <Trophy className="w-3.5 h-3.5" />
+            <Trophy className="w-3.5 h-3.5 shrink-0" />
             <span>{UI_COPY.leaderboard[lang]}</span>
           </button>
           <button
             onClick={onOpenSettings}
-            className="flex items-center gap-1.5 rounded-xl px-3 py-1.5 bg-[#2f4161] hover:bg-[#3d547d] border border-[#6dc0f5]/40 text-xs font-bold text-[#e6f3ff] cursor-pointer"
+            className="flex items-center gap-1.5 rounded-xl px-2.5 sm:px-3 py-1.5 bg-[#2f4161] hover:bg-[#3d547d] border border-[#6dc0f5]/40 text-xs font-bold text-[#e6f3ff] whitespace-nowrap cursor-pointer"
           >
-            <Settings className="w-3.5 h-3.5" />
+            <Settings className="w-3.5 h-3.5 shrink-0" />
             <span>{UI_COPY.settings[lang]}</span>
           </button>
         </div>

@@ -302,8 +302,18 @@ export function performHotspotAction(
     };
   }
 
-  // 2. LOOK verb always gives witty commentary (no slot cost!)
-  if (verb === 'LOOK') {
+  const alreadyDone = Boolean(hotspot.interactSetFlag && run.flags.includes(hotspot.interactSetFlag));
+  const isClueInspect = Boolean(
+    (hotspot.interactUnlockClueId || hotspot.interactUnlockHeroId) &&
+      !alreadyDone &&
+      !hotspot.dialogueId &&
+      !hotspot.pickupItemId &&
+      !hotspot.interactTriggerEndingId &&
+      !hotspot.interactSceneId
+  );
+
+  // 2. LOOK verb always gives witty commentary (no slot cost!), except first inspection of clue hotspots
+  if (verb === 'LOOK' && !isClueInspect) {
     return {
       save: {
         ...save,
@@ -383,6 +393,46 @@ export function performHotspotAction(
     }
   }
 
+  const hasPuzzleHandler = Boolean(
+    hotspot.interactSetFlag ||
+      hotspot.interactUnlockClueId ||
+      hotspot.interactUnlockHeroId ||
+      hotspot.interactTriggerEndingId ||
+      hotspot.interactSceneId
+  );
+
+  // 3b. Classic LucasArts verb humor for explicit PUSH/PULL/OPEN/CLOSE/GIVE on non-matching or already-solved hotspots
+  if (verb === 'GIVE' && !selectedItemId) {
+    return {
+      save: {
+        ...save,
+        activeRun: {
+          ...run,
+          logSpeaker: 'bejgli',
+          logMessage: pickText(VERB_FALLBACK_LINES.GIVE, lang, spice),
+        },
+      },
+      sound: 'funny',
+    };
+  }
+  if (
+    (verb === 'PUSH' || verb === 'PULL' || verb === 'OPEN' || verb === 'CLOSE') &&
+    hotspot.defaultVerb !== verb &&
+    (!hasPuzzleHandler || alreadyDone || Boolean(hotspot.dialogueId))
+  ) {
+    return {
+      save: {
+        ...save,
+        activeRun: {
+          ...run,
+          logSpeaker: 'bejgli',
+          logMessage: pickText(VERB_FALLBACK_LINES[verb], lang, spice),
+        },
+      },
+      sound: 'funny',
+    };
+  }
+
   // 4. Dialogue character
   if (hotspot.dialogueId && hero.dialogues[hotspot.dialogueId]) {
     return {
@@ -429,21 +479,7 @@ export function performHotspotAction(
     };
   }
 
-  // 5b. Classic LucasArts verb humor when player deliberately uses PUSH/PULL/OPEN/CLOSE/GIVE/TALK on a non-matching prop
-  const hasPuzzleHandler = Boolean(hotspot.interactSetFlag || hotspot.interactUnlockClueId || hotspot.interactUnlockHeroId || hotspot.interactTriggerEndingId || hotspot.interactSceneId);
-  if (verb === 'GIVE' && !selectedItemId) {
-    return {
-      save: {
-        ...save,
-        activeRun: {
-          ...run,
-          logSpeaker: 'bejgli',
-          logMessage: pickText(VERB_FALLBACK_LINES.GIVE, lang, spice),
-        },
-      },
-      sound: 'funny',
-    };
-  }
+  // 5b. Classic TALK on non-character prop
   if (verb === 'TALK' && !hotspot.dialogueId) {
     return {
       save: {
@@ -457,21 +493,19 @@ export function performHotspotAction(
       sound: 'funny',
     };
   }
-  if (
-    (verb === 'PUSH' || verb === 'PULL' || verb === 'OPEN' || verb === 'CLOSE') &&
-    hotspot.defaultVerb !== verb &&
-    !hasPuzzleHandler
-  ) {
+
+  // 5c. Prevent re-triggering rewards on already completed interactSetFlag hotspots
+  if (alreadyDone && !hotspot.interactSceneId && !hotspot.interactTriggerEndingId) {
     return {
       save: {
         ...save,
         activeRun: {
           ...run,
-          logSpeaker: 'bejgli',
-          logMessage: pickText(VERB_FALLBACK_LINES[verb], lang, spice),
+          logSpeaker: hotspot.portrait ?? run.heroId,
+          logMessage: pickText(hotspot.look, lang, spice),
         },
       },
-      sound: 'funny',
+      sound: 'click',
     };
   }
 
